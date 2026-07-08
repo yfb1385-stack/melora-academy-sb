@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تکمیل اطلاعات سفارش | KonkurPro</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="details-page">
+      <div class="page-shell">
+        <section class="details-card">
+          <div class="stepper">
+            <span class="step-chip">۱. اطلاعات اولیه</span>
+            <span class="step-chip active">۲. تکمیل سفارش</span>
+            <span class="step-chip">۳. تأیید نهایی</span>
+          </div>
+
+          <h1>تکمیل اطلاعات سفارش</h1>
+          <p>برای ارائه‌ی حرفه‌ای‌تر، لطفاً جزئیات تکمیلی خود را وارد کنید.</p>
+
+          <div class="summary-grid" id="summaryGrid"></div>
+
+          <form class="detail-form" id="detailForm">
+            <div class="form-grid">
+              <div class="input-group">
+                <label for="studyPlan">نوع برنامه‌ی درسی مورد نیاز</label>
+                <input
+                  id="studyPlan"
+                  name="studyPlan"
+                  type="text"
+                  placeholder="مثلاً برنامه‌ی ۳ ماهه"
+                  required
+                />
+              </div>
+              <div class="input-group">
+                <label for="examTarget">هدف آزمون</label>
+                <input
+                  id="examTarget"
+                  name="examTarget"
+                  type="text"
+                  placeholder="مثلاً کنکور ۱۴۰۴"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="input-group">
+                <label for="preferredTime">زمان مطالعه‌ی پیشنهادی</label>
+                <input
+                  id="preferredTime"
+                  name="preferredTime"
+                  type="text"
+                  placeholder="مثلاً ۲ ساعت در روز"
+                />
+              </div>
+              <div class="input-group">
+                <label for="budget">بودجه‌ی مدنظر</label>
+                <input
+                  id="budget"
+                  name="budget"
+                  type="text"
+                  placeholder="مثلاً ۵۰۰ هزار تومان"
+                />
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="notes">توضیحات تکمیلی</label>
+              <textarea
+                id="notes"
+                name="notes"
+                placeholder="درخواست‌ها، نیازهای خاص یا توضیحات بیشتر..."
+              ></textarea>
+            </div>
+
+            <button type="submit" class="cta-btn detail-submit-btn">
+              ثبت نهایی سفارش
+            </button>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <script src="order-details.js"></script>
+  </body>
+</html>

@@ -1,0 +1,2173 @@
+@import url("https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.0/Vazirmatn-font-face.css");
+
+:root {
+  --text-main: #0f172a; /* سرمه‌ای تیره برای متن‌ها */
+  --text-gray: #475569; /* خاکستری برای متون فرعی */
+  --text-light: #0f172a;
+  --primary-gradient: linear-gradient(135deg, #6366f1, #0ea5e9);
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.8);
+  --glass-shadow: 0 20px 40px rgba(15, 23, 42, 0.06);
+}
+html,
+body {
+  overflow-x: hidden; /* جلوگیری از اسکرول افقی مزاحم */
+  width: 100%;
+  position: relative;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Vazirmatn", sans-serif;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(
+    180deg,
+    #0ea5e9 0%,
+    #7dd3fc 45%,
+    #e0f2fe 100%
+  ) !important;
+  background-attachment: fixed !important;
+  color: var(--text-main);
+  overflow-x: hidden;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+h1,
+h2 {
+  text-align: center;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  transform: perspective(900px) rotateX(10deg);
+  text-shadow:
+    0 4px 0 rgba(139, 92, 246, 0.22),
+    0 12px 20px rgba(0, 0, 0, 0.35);
+  transition:
+    transform 0.35s ease,
+    text-shadow 0.35s ease,
+    color 0.35s ease;
+}
+
+h1:hover,
+h2:hover {
+  transform: perspective(900px) rotateX(8deg) translateY(-8px) scale(1.02);
+  text-shadow:
+    0 8px 0 rgba(59, 130, 246, 0.24),
+    0 18px 28px rgba(0, 0, 0, 0.45);
+}
+
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0.95;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -10%;
+  background:
+    radial-gradient(
+      circle at var(--glow-1-x) var(--glow-1-y),
+      var(--accent-purple),
+      transparent 24%
+    ),
+    radial-gradient(
+      circle at var(--glow-2-x) var(--glow-2-y),
+      var(--accent-blue),
+      transparent 24%
+    ),
+    radial-gradient(
+      circle at var(--glow-3-x) var(--glow-3-y),
+      var(--accent-green),
+      transparent 30%
+    );
+  filter: blur(35px);
+  animation: driftBg 20s ease-in-out infinite alternate;
+  z-index: -1;
+  pointer-events: none;
+}
+
+@keyframes driftBg {
+  0% {
+    transform: translate3d(-3%, -2%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(3%, 2%, 0) scale(1.07);
+  }
+}
+
+@keyframes pulseFloat {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.03);
+  }
+}
+
+@keyframes driftGlow {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.95);
+  }
+  100% {
+    transform: translate3d(10px, -14px, 0) scale(1.08);
+  }
+}
+
+@keyframes floatOrb {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-18px) scale(1.03);
+  }
+}
+
+header,
+.hero-section,
+.form-container {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  body {
+    animation: none !important;
+  }
+}
+
+/* ---------- استایل هدر (نسخه سه‌بعدی و مدرن) ---------- */
+header.header-3d {
+  position: fixed;
+  top: 20px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: 90%;
+  max-width: 1200px;
+  z-index: 1000;
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.75),
+    rgba(7, 9, 22, 0.5)
+  );
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -4px 10px rgba(0, 0, 0, 0.3);
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+header.header-3d {
+  position: fixed;
+  top: 25px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: 90%;
+  max-width: 1200px;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: 24px;
+  border: 1px solid var(--glass-border);
+  border-top: 1px solid #ffffff;
+  box-shadow: var(--glass-shadow);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+header.header-3d:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 30px 60px rgba(14, 165, 233, 0.18);
+  border-color: rgba(14, 165, 233, 0.4);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 2rem;
+  width: 100%;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.logo-mark {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.85rem;
+  display: grid;
+  place-items: center;
+  background: var(--primary-gradient);
+  color: white;
+  font-size: 1.2rem;
+  box-shadow: 0 8px 20px rgba(14, 165, 233, 0.25);
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 1.2rem;
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--text-gray);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.5rem 1rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.nav-links a:not(.nav-cta):hover {
+  color: var(--text-main);
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.nav-cta {
+  background: var(--primary-gradient);
+  color: white !important;
+  padding: 0.6rem 1.4rem !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 15px rgba(14, 165, 233, 0.2);
+}
+
+/* ---------- استایل هیرو (بخش اصلی بالای سایت) ---------- */
+.hero-section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 150px 5% 50px;
+  max-width: 1400px;
+  margin: 0 auto;
+  z-index: 1;
+}
+
+.hero-section::before,
+.hero-section::after {
+  display: none !important;
+}
+
+.hero-content {
+  width: 100%;
+  max-width: 850px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+}
+
+.hero-kicker,
+.section-kicker,
+.order-badge {
+  display: inline-flex;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #4f46e5;
+  font-size: 0.9rem;
+  font-weight: 800;
+  margin-bottom: 1.2rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+}
+
+.hero-content h1 {
+  font-size: 3.4rem;
+  line-height: 1.3;
+  margin-bottom: 1.5rem;
+  color: #1e293b !important;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  color: var(--text-gray) !important;
+  margin-bottom: 2.5rem;
+  font-weight: 500;
+  max-width: 90%;
+}
+
+/* کانتینر تنظیم‌کننده فاصله‌ی دکمه‌ها */
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+/* 🌟 دکمه اصلی (ثبت سفارش) - درخشان و سه‌بعدی */
+.cta-btn {
+  background: var(--primary-gradient) !important;
+  color: white !important;
+  border: none !important;
+  padding: 1rem 2.5rem !important;
+  font-size: 1.15rem !important;
+  border-radius: 50px !important;
+  cursor: pointer;
+  font-weight: 800 !important;
+  box-shadow: 0 10px 25px rgba(14, 165, 233, 0.3) !important;
+  transition: all 0.3s ease !important;
+  text-decoration: none !important; /* حذف خط زیر متن */
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.cta-btn:hover {
+  transform: translateY(-4px) scale(1.03) !important;
+  box-shadow: 0 15px 35px rgba(14, 165, 233, 0.45) !important;
+}
+
+/* 🌟 دکمه فرعی (مشاهده مزایا) - شیشه‌ای و شیک */
+.hero-secondary-btn {
+  color: #0f172a !important;
+  text-decoration: none !important;
+  padding: 1rem 2.5rem !important;
+  border-radius: 50px !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  background: rgba(255, 255, 255, 0.65) !important;
+  backdrop-filter: blur(10px);
+  font-size: 1.15rem !important;
+  font-weight: 800 !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05) !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-secondary-btn:hover {
+  background: #ffffff !important;
+  transform: translateY(-4px) !important;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1) !important;
+  border-color: #0ea5e9 !important;
+}
+
+.hero-panel {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 3rem;
+  width: 100%;
+}
+
+.hero-panel-card {
+  padding: 1.2rem 1.5rem;
+  min-width: 250px;
+  border-radius: 20px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(12px);
+  text-align: center;
+}
+
+.hero-panel-card strong {
+  display: block;
+  color: #4f46e5;
+  font-size: 1.15rem;
+  margin-bottom: 0.3rem;
+}
+
+.hero-3d-model {
+  display: none !important;
+}
+
+.brand-strip {
+  max-width: 1200px;
+  margin: 0 auto 5rem;
+  padding: 0 5%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.brand-pill {
+  padding: 1.5rem 1.2rem;
+  border-radius: 20px;
+  background: var(--glass-bg) !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: var(--glass-shadow) !important;
+  backdrop-filter: blur(16px);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.brand-pill:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(14, 165, 233, 0.15) !important;
+}
+
+.brand-pill strong {
+  display: block;
+  font-size: 1.4rem;
+  color: #4f46e5 !important;
+  margin-bottom: 0.4rem;
+  font-weight: 900;
+}
+
+.brand-pill span {
+  color: var(--text-gray) !important;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.contact-pill a {
+  display: block;
+  margin-top: 0.4rem;
+  color: #0ea5e9 !important;
+  font-weight: 800;
+  text-decoration: none;
+}
+.feature-section,
+.process-section {
+  max-width: 1200px;
+  margin: 0 auto 4.5rem;
+  padding: 0 5%;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.section-heading h2 {
+  margin: 0 0 0.7rem;
+  font-size: 2rem;
+}
+
+.section-heading p {
+  margin: 0 auto;
+  max-width: 700px;
+  color: var(--text-gray);
+  line-height: 1.8;
+}
+
+.feature-grid,
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.feature-card,
+.process-card,
+.testimonial-card {
+  padding: 1.5rem;
+  border-radius: 22px;
+  background: linear-gradient(
+    135deg,
+    rgba(10, 16, 34, 0.8),
+    rgba(20, 28, 48, 0.55)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.2);
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+  transform-style: preserve-3d;
+  transform: perspective(1000px) rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg));
+}
+
+.feature-card:hover,
+.process-card:hover,
+.testimonial-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 28px 50px rgba(0, 0, 0, 0.32);
+  border-color: rgba(139, 92, 246, 0.35);
+}
+
+.feature-card h3,
+.process-card h3 {
+  margin-bottom: 0.7rem;
+  text-align: right;
+}
+
+.feature-card p,
+.process-card p {
+  color: var(--text-gray);
+  line-height: 1.8;
+}
+
+.process-card span {
+  display: inline-flex;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--primary-gradient);
+  font-weight: 800;
+  margin-bottom: 0.8rem;
+}
+
+.order-spotlight {
+  min-height: 100vh;
+  padding: 4rem 5% 6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.order-card {
+  width: min(1100px, 100%);
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 2rem;
+  padding: 2rem;
+  border-radius: 28px;
+  background: linear-gradient(
+    135deg,
+    rgba(8, 15, 36, 0.76),
+    rgba(15, 23, 42, 0.45)
+  );
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transform: translateY(45px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease,
+    box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.order-card::before {
+  content: "";
+  position: absolute;
+  inset: -40% auto auto 30%;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.2), transparent 70%);
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.order-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.order-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.order-badge {
+  display: inline-flex;
+  width: fit-content;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #c4b5fd;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.order-copy h2 {
+  text-align: right;
+  margin: 0;
+}
+
+.order-copy p {
+  color: var(--text-gray);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.order-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.order-form .input-group {
+  margin-bottom: 0;
+}
+
+.order-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* ---------- استایل فرم ---------- */
+.form-container {
+  max-width: 800px;
+  margin: 5rem auto 10rem auto;
+  padding: 3rem;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+}
+
+.form-title {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 2rem;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.form-section {
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  border-radius: 12px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  background: rgba(0, 0, 0, 0.2);
+}
+.form-section legend {
+  padding: 0 1rem;
+  color: #8b5cf6;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.input-group {
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.subject-picker {
+  display: grid;
+  gap: 0.95rem;
+  padding: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.subject-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.subject-card {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.03)
+  );
+  color: var(--text-light);
+  border-radius: 16px;
+  padding: 0.95rem;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.subject-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(139, 92, 246, 0.4);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+.subject-card.active {
+  border-color: rgba(139, 92, 246, 0.5);
+  box-shadow: 0 10px 22px rgba(139, 92, 246, 0.22);
+  background: linear-gradient(
+    135deg,
+    rgba(139, 92, 246, 0.22),
+    rgba(59, 130, 246, 0.16)
+  );
+}
+
+.subject-card-title {
+  font-weight: 800;
+  color: #e9d5ff;
+}
+
+.subject-card-sub {
+  font-size: 0.84rem;
+  color: var(--text-gray);
+  line-height: 1.6;
+}
+
+.lesson-panel {
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 0.9rem;
+  background: rgba(4, 8, 22, 0.35);
+}
+
+.lesson-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.lesson-panel-title {
+  color: #f5e8ff;
+  font-weight: 700;
+}
+
+.lesson-panel-hint {
+  font-size: 0.82rem;
+  color: var(--text-gray);
+}
+
+.lesson-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.lesson-chip {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-light);
+  border-radius: 999px;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.lesson-chip:hover {
+  transform: translateY(-2px);
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+.lesson-chip.active {
+  background: linear-gradient(
+    135deg,
+    rgba(139, 92, 246, 0.28),
+    rgba(59, 130, 246, 0.22)
+  );
+  border-color: rgba(139, 92, 246, 0.45);
+  box-shadow: 0 8px 18px rgba(139, 92, 246, 0.16);
+}
+
+.input-row {
+  display: flex;
+  gap: 1rem;
+}
+.input-row .input-group {
+  flex: 1;
+}
+
+label {
+  margin-bottom: 0.5rem;
+  color: var(--text-gray);
+  font-size: 0.95rem;
+}
+input,
+select {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1rem;
+  border-radius: 10px;
+  color: var(--text-light);
+  font-size: 1rem;
+  transition: 0.3s;
+}
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+}
+select option {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+}
+.submit-btn {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+/* ---------- استایل صفحه تکمیل سفارش ---------- */
+.details-page {
+  min-height: 100vh;
+  padding: 6rem 1.5rem 3rem;
+}
+
+.page-shell {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.details-card {
+  background: linear-gradient(
+    135deg,
+    rgba(8, 15, 36, 0.82),
+    rgba(18, 24, 44, 0.5)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 28px;
+  padding: 2.2rem;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+  transform: translateY(35px);
+  opacity: 0;
+  transition:
+    transform 0.8s ease,
+    opacity 0.8s ease,
+    box-shadow 0.8s ease,
+    background 0.8s ease;
+}
+
+.details-card.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.note-page {
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(139, 92, 246, 0.18),
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(59, 130, 246, 0.16),
+      transparent 28%
+    ),
+    linear-gradient(135deg, #060816 0%, #101633 36%, #171d3f 100%);
+  transition: background 0.8s ease;
+}
+
+.note-page.scrolled {
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(236, 72, 153, 0.22),
+      transparent 24%
+    ),
+    radial-gradient(
+      circle at 85% 10%,
+      rgba(59, 130, 246, 0.24),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 50% 100%,
+      rgba(16, 185, 129, 0.18),
+      transparent 24%
+    ),
+    linear-gradient(135deg, #160b2d 0%, #1b3767 35%, #6438ec 100%);
+}
+
+.note-page::before {
+  content: "";
+  position: fixed;
+  inset: auto auto -8% -8%;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.14),
+    transparent 70%
+  );
+  filter: blur(18px);
+  pointer-events: none;
+  transform: scale(calc(0.8 + var(--scroll-progress, 0) * 0.4));
+  transition: transform 0.6s ease;
+}
+
+.note-page::after {
+  content: "";
+  position: fixed;
+  inset: -8% -8% auto auto;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.12),
+    transparent 72%
+  );
+  filter: blur(20px);
+  pointer-events: none;
+  transform: scale(calc(0.75 + var(--scroll-progress, 0) * 0.5));
+  transition: transform 0.6s ease;
+}
+
+.stepper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-bottom: 1.3rem;
+}
+
+.details-hero {
+  margin-bottom: 1.4rem;
+}
+
+.details-hero h1 {
+  text-align: right;
+  font-size: 2rem;
+  margin: 0.7rem 0 0.6rem;
+}
+
+.details-hero p {
+  color: var(--text-gray);
+  max-width: 760px;
+  line-height: 1.8;
+}
+
+.details-hero .order-badge {
+  margin-bottom: 0.4rem;
+}
+
+.pricing-card {
+  margin-bottom: 1.4rem;
+  padding: 1.2rem 1.2rem 1.1rem;
+  border-radius: 24px;
+  background: linear-gradient(
+    135deg,
+    rgba(7, 12, 28, 0.96),
+    rgba(18, 24, 44, 0.9)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.32);
+  overflow: hidden;
+  position: relative;
+}
+
+.pricing-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08),
+    transparent 62%
+  );
+  pointer-events: none;
+}
+
+.pricing-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.9rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.95rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pricing-header h3 {
+  margin: 0;
+  font-size: 1.16rem;
+  color: #f5f3ff;
+  font-weight: 800;
+}
+
+.pricing-header span {
+  color: #c4b5fd;
+  font-size: 0.92rem;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+}
+
+.pricing-breakdown {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.pricing-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.pricing-row span {
+  color: var(--text-gray);
+  font-size: 0.96rem;
+}
+
+.pricing-row strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.total-row {
+  background: linear-gradient(
+    135deg,
+    rgba(16, 185, 129, 0.18),
+    rgba(59, 130, 246, 0.16)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.total-row strong {
+  color: #f5f3ff;
+  font-size: 1.05rem;
+}
+
+.input-hint {
+  margin: -0.1rem 0 0.7rem;
+  color: #c4b5fd;
+  font-size: 0.92rem;
+}
+
+.style-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.style-option {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 0.95rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.style-option:hover {
+  transform: translateY(-2px);
+  border-color: rgba(139, 92, 246, 0.45);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.style-option input {
+  accent-color: #8b5cf6;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+}
+
+.style-option span {
+  color: var(--text-light);
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+
+.style-option:has(input:checked) {
+  border-color: rgba(59, 130, 246, 0.55);
+  background: linear-gradient(
+    135deg,
+    rgba(59, 130, 246, 0.2),
+    rgba(139, 92, 246, 0.22)
+  );
+}
+
+.step-chip {
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-gray);
+  font-size: 0.95rem;
+}
+
+.step-chip.active {
+  background: var(--primary-gradient);
+  color: white;
+}
+
+.details-card h1 {
+  font-size: 2rem;
+  margin-bottom: 0.7rem;
+}
+
+.details-card p {
+  color: var(--text-gray);
+  margin-bottom: 1.5rem;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.summary-item {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 1rem;
+}
+
+.summary-item strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: #c4b5fd;
+}
+
+.detail-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.detail-submit-btn {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.note-entry-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 1rem 1.7rem;
+  border-radius: 999px;
+  text-decoration: none;
+  color: white;
+  font-weight: 800;
+  background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+  box-shadow: 0 18px 40px rgba(59, 130, 246, 0.3);
+  transform: perspective(900px) rotateX(8deg);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.note-entry-btn:hover {
+  transform: perspective(900px) rotateX(0deg) translateY(-3px);
+  box-shadow: 0 24px 48px rgba(59, 130, 246, 0.4);
+}
+
+.note-entry-icon {
+  font-size: 1.2rem;
+  display: inline-grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* ---------- استایل صفحه تست روانشناسی ---------- */
+.psych-section {
+  max-width: 1200px;
+  margin: 0 auto 5rem;
+  padding: 0 5% 4rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.psych-hero-card {
+  padding: 2rem;
+  border-radius: 28px;
+  background: linear-gradient(
+    135deg,
+    rgba(10, 16, 34, 0.8),
+    rgba(20, 28, 48, 0.55)
+  );
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(16px);
+  transform: perspective(900px) rotateX(8deg);
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.psych-hero-card:hover {
+  transform: perspective(900px) rotateX(4deg) translateY(-6px);
+  box-shadow: 0 34px 70px rgba(0, 0, 0, 0.45);
+}
+
+.psych-hero-card h1 {
+  text-align: right;
+  margin: 0.8rem 0 0.8rem;
+  font-size: 2.2rem;
+}
+
+.psych-hero-card p {
+  color: var(--text-gray);
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+
+.psych-hero-card h2 {
+  text-align: right;
+  margin: 0.8rem 0;
+}
+
+.progress-shell {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  margin-bottom: 0.65rem;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: var(--primary-gradient);
+  box-shadow: 0 0 18px rgba(59, 130, 246, 0.35);
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  color: #c4b5fd;
+  font-size: 0.95rem;
+}
+
+.psych-form-shell {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.psych-form {
+  display: grid;
+  gap: 1rem;
+}
+
+/* ---------- استایل سه‌بعدی کارت‌های سوال ---------- */
+.question-card {
+  padding: 1.8rem;
+  border-radius: 24px;
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.7),
+    rgba(7, 9, 22, 0.5)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -5px 12px rgba(0, 0, 0, 0.3);
+
+  /* تنظیمات اصلی برای چرخش سه‌بعدی */
+  transform-style: preserve-3d;
+  transform: perspective(1000px) rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg));
+  transition:
+    transform 0.15s ease-out,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+  will-change: transform;
+}
+
+.question-card:hover {
+  box-shadow:
+    0 30px 60px rgba(139, 92, 246, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -5px 12px rgba(0, 0, 0, 0.4);
+  border-color: rgba(139, 92, 246, 0.35);
+  z-index: 10;
+}
+
+.question-number {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  margin-bottom: 0.8rem;
+  background: var(--primary-gradient);
+  font-weight: 800;
+  transform: translateZ(30px); /* برجسته شدن المان */
+}
+
+.question-card h3 {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  text-align: right;
+  transform: translateZ(30px); /* برجسته شدن المان */
+}
+
+.options-list {
+  display: grid;
+  gap: 0.7rem;
+  transform: translateZ(20px); /* برجسته شدن لیست */
+  transform-style: preserve-3d;
+}
+
+.option-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 1rem 1.2rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-light);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.option-card:hover {
+  transform: translateX(-5px) translateZ(10px);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(139, 92, 246, 0.4);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.option-card:has(input:checked) {
+  background: linear-gradient(
+    135deg,
+    rgba(139, 92, 246, 0.2),
+    rgba(59, 130, 246, 0.15)
+  );
+  border-color: rgba(139, 92, 246, 0.6);
+  box-shadow: 0 10px 25px rgba(139, 92, 246, 0.25);
+  transform: scale(1.02) translateZ(15px);
+}
+
+.option-card input {
+  margin-top: 0.25rem;
+  accent-color: #8b5cf6;
+}
+
+.completion-card {
+  padding: 1.2rem 1.3rem;
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(16, 185, 129, 0.16),
+    rgba(59, 130, 246, 0.12)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.2);
+}
+
+.completion-card h3 {
+  margin-bottom: 0.7rem;
+  color: #d8b4fe;
+}
+
+.completion-card p {
+  color: var(--text-gray);
+  line-height: 1.8;
+}
+
+.testimonials-section {
+  max-width: 1200px;
+  margin: 0 auto 4.5rem;
+  padding: 0 5%;
+}
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.testimonial-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 220px;
+}
+
+.quote-mark {
+  font-size: 2rem;
+  color: #c4b5fd;
+  line-height: 1;
+}
+
+.testimonial-card p {
+  color: var(--text-gray);
+  line-height: 1.8;
+  flex: 1;
+}
+
+.testimonial-author {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.testimonial-author strong {
+  color: #f5f3ff;
+}
+
+.testimonial-author span {
+  color: var(--text-gray);
+  font-size: 0.95rem;
+}
+
+.closing-cta {
+  max-width: 1100px;
+  margin: 0 auto 5rem;
+  padding: 2rem;
+  border-radius: 28px;
+  text-align: center;
+  background: linear-gradient(
+    135deg,
+    rgba(10, 16, 34, 0.85),
+    rgba(20, 28, 48, 0.6)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+.closing-cta::before {
+  content: "";
+  position: absolute;
+  inset: auto -10% -20% auto;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(59, 130, 246, 0.18),
+    transparent 70%
+  );
+  filter: blur(16px);
+  pointer-events: none;
+}
+
+.site-footer {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 0.8fr;
+  gap: 1.2rem;
+  max-width: 1200px;
+  margin: 0 auto 3rem;
+  padding: 2rem 5%;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-brand p,
+.footer-links a,
+.footer-meta {
+  color: var(--text-gray);
+  line-height: 1.8;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.footer-links a {
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.footer-links a:hover {
+  color: #c4b5fd;
+}
+
+.closing-cta h2 {
+  margin-bottom: 0.8rem;
+  font-size: 1.8rem;
+}
+
+.closing-cta p {
+  color: var(--text-gray);
+  margin-bottom: 1.2rem;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 900px) {
+  .order-card {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-strip,
+  .feature-grid,
+  .process-grid,
+  .testimonial-grid,
+  .site-footer {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .style-options {
+    grid-template-columns: 1fr;
+  }
+
+  .details-card {
+    padding: 1.4rem;
+  }
+}
+/* ---------- استایل کادرهای سه‌بعدی انتخاب مسیر ---------- */
+.next-steps-container {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed rgba(255, 255, 255, 0.15);
+  animation: slideDownFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.steps-title {
+  text-align: center;
+  color: #e9d5ff;
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+  font-weight: 800;
+}
+
+.action-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.action-card-3d {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1.5rem 1rem;
+  border-radius: 20px;
+  text-decoration: none;
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.7),
+    rgba(7, 9, 22, 0.8)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.25); /* نور لبه بالایی */
+
+  /* ترکیب سایه عمق‌دهنده داخلی و سایه معلق بیرونی */
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -5px 12px rgba(0, 0, 0, 0.4);
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.card-icon {
+  font-size: 2.8rem;
+  margin-bottom: 0.8rem;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4));
+  transition: transform 0.3s ease;
+}
+
+.action-card-3d h4 {
+  color: #ffffff;
+  font-size: 1.1rem;
+  margin-bottom: 0.4rem;
+  font-weight: 800;
+}
+
+.action-card-3d p {
+  color: var(--text-gray);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+/* افکت هاور کارت روانشناسی (رنگ بنفش) */
+.action-card-3d.psych-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(139, 92, 246, 0.4);
+  box-shadow:
+    0 20px 40px rgba(139, 92, 246, 0.25),
+    inset 0 2px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -5px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* افکت هاور کارت جزوه (رنگ آبی) */
+.action-card-3d.note-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(59, 130, 246, 0.4);
+  box-shadow:
+    0 20px 40px rgba(59, 130, 246, 0.25),
+    inset 0 2px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -5px 12px rgba(0, 0, 0, 0.5);
+}
+
+.action-card-3d:hover .card-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+@keyframes slideDownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .action-cards-grid {
+    grid-template-columns: 1fr; /* در موبایل زیر هم قرار می‌گیرند */
+  }
+}
+/* ========================================= */
+/* OVERRIDE: تغییر تم به آسمان روز (Day Mode) */
+/* ========================================= */
+
+:root {
+  --text-light: #0f172a; /* تبدیل متن‌های سفید به سرمه‌ای تیره */
+  --text-gray: #475569;
+  --primary-gradient: linear-gradient(135deg, #4f46e5, #0ea5e9);
+}
+
+/* تغییر پس‌زمینه کل سایت به آسمان آبی‌تر برای دیده شدن ابرها */
+body {
+  background: linear-gradient(
+    180deg,
+    #0ea5e9 0%,
+    #7dd3fc 50%,
+    #e0f2fe 100%
+  ) !important;
+  background-image: none !important;
+}
+
+body::before {
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(255, 255, 255, 0.8),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 80% 60%,
+      rgba(255, 255, 255, 0.4),
+      transparent 40%
+    ) !important;
+  animation: none !important;
+}
+
+/* شیشه‌ای و روشن کردن تمام کارت‌ها و فرم‌های سایت */
+header.header-3d,
+.hero-panel-card,
+.feature-card,
+.process-card,
+.testimonial-card,
+.order-card,
+.form-container,
+.psych-hero-card,
+.question-card,
+.closing-cta,
+.pricing-card,
+.details-card,
+.action-card-3d,
+.subject-card,
+.lesson-panel,
+.completion-card,
+.brand-pill {
+  background: rgba(255, 255, 255, 0.65) !important;
+  border: 1px solid rgba(255, 255, 255, 0.8) !important;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05) !important;
+  backdrop-filter: blur(16px) !important;
+}
+
+/* اصلاح رنگ فرم‌ها و ورودی‌ها */
+input,
+select,
+textarea {
+  background: rgba(255, 255, 255, 0.8) !important;
+  color: #0f172a !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+  font-weight: 600 !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #0ea5e9 !important;
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.15) !important;
+  background: #ffffff !important;
+}
+
+/* اصلاح رنگ متن‌ها (عناوین و لینک‌ها) */
+h1,
+h2,
+h3,
+h4,
+strong {
+  color: #1e293b !important;
+  text-shadow: none !important;
+}
+
+.nav-links a {
+  color: #475569 !important;
+}
+.nav-links a:hover {
+  color: #0f172a !important;
+}
+
+.option-card {
+  background: rgba(255, 255, 255, 0.6) !important;
+  color: #0f172a !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+.option-card:hover {
+  background: #ffffff !important;
+  border-color: #0ea5e9 !important;
+}
+.option-card:has(input:checked) {
+  background: linear-gradient(135deg, #e0f2fe, #ffffff) !important;
+  border-color: #0ea5e9 !important;
+}
+
+.hero-kicker,
+.section-kicker,
+.order-badge {
+  background: rgba(255, 255, 255, 0.8) !important;
+  color: #4f46e5 !important;
+}
+/* ========================================= */
+/* افکت آبشار طبیعی و شکوفه زدن گل‌ها 💧🌸 */
+/* ========================================= */
+.water-drop {
+  position: absolute;
+  width: 5px;
+  height: 25px;
+  /* رنگین‌کمان شفاف و شبیه‌سازی شکست نور در آب */
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0),
+    rgba(125, 211, 252, 0.8),
+    rgba(255, 255, 255, 1)
+  );
+  border-radius: 50px;
+  pointer-events: none;
+  transform: translateZ(35px);
+  box-shadow: 0 4px 10px rgba(125, 211, 252, 0.6);
+  z-index: 100;
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.8));
+  animation: waterfall cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* انیمیشن طبیعی ریزش آب (شتاب گرفتن در پایین) */
+@keyframes waterfall {
+  0% {
+    transform: translateZ(35px) translateY(0) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateZ(35px) translateY(180px) scale(0.3);
+    opacity: 0;
+  }
+}
+
+/* استایل شکوفه زدن گل‌ها */
+.flower-bloom {
+  position: absolute;
+  font-size: 1.6rem;
+  pointer-events: none;
+  z-index: 90;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.15));
+  animation: bloom 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* انیمیشن سه‌بعدی باز شدن و رشد کردن گل */
+@keyframes bloom {
+  0% {
+    transform: translateZ(25px) scale(0) rotate(-45deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+    transform: translateZ(35px) scale(1.2) rotate(15deg);
+  }
+  80% {
+    opacity: 1;
+    transform: translateZ(35px) scale(1) rotate(0deg);
+  }
+  100% {
+    transform: translateZ(25px) scale(0.5);
+    opacity: 0;
+  }
+}
+/* ========================================= */
+/* حل مشکل سفیدی: پاک کردن مه سفید و نمایش آسمان آبی */
+/* ========================================= */
+
+/* ایجاد یک آسمان آبیِ غلیظ و بسیار زیبا */
+body {
+  background: linear-gradient(
+    to bottom,
+    #0284c7 0%,
+    #38bdf8 45%,
+    #e0f2fe 100%
+  ) !important;
+  background-attachment: fixed !important;
+}
+
+/* مخفی کردن تمام هاله‌های نوری که صفحه را سفید کرده بودند */
+body::before,
+body::after,
+.hero-section::before,
+.hero-section::after {
+  display: none !important;
+}
+
+/* شفاف کردن بوم نقاشی پرنده‌ها */
+#bg-canvas {
+  background: transparent !important;
+  opacity: 1 !important;
+  z-index: 0 !important; /* قرارگیری دقیق پشت فرم‌ها و روی آسمان */
+}
+/* ========================================= */
+/* 💻📱 بسته‌ی کامل ریسپانسیو (لپ‌تاپ، تبلت، موبایل) */
+/* ========================================= */
+
+/* --- ۱. اصلاحات عمومی برای مانیتورها و لپ‌تاپ‌های بزرگ (فاصله‌های استاندارد) --- */
+.feature-grid,
+.process-grid,
+.testimonial-grid,
+.action-cards-grid {
+  gap: 2.5rem !important; /* فاصله‌ی تنفس عالی بین کادرها */
+}
+.order-card {
+  width: 100% !important;
+  max-width: 1100px !important;
+  gap: 3rem !important; /* فاصله زیاد بین متن و فرم ثبت سفارش */
+  padding: 3rem !important;
+  box-sizing: border-box !important;
+}
+.order-form {
+  gap: 1.5rem !important;
+}
+
+/* --- ۲. مخصوص لپ‌تاپ‌های کوچک و تبلت‌های افقی (بین 850px تا 1200px) --- */
+@media (max-width: 1200px) {
+  .hero-content h1 {
+    font-size: 2.8rem !important;
+  }
+  /* در لپ‌تاپ، کادرها را کمی جمع‌تر می‌کنیم تا محتوا بیرون نزند */
+  .feature-grid,
+  .process-grid,
+  .testimonial-grid {
+    gap: 1.5rem !important;
+    padding: 0 1rem !important;
+  }
+  .order-card {
+    padding: 2.5rem !important;
+    gap: 2rem !important;
+    /* فضای فرم را بیشتر می‌کنیم تا فیلدهای تایپ فشرده نشوند */
+    grid-template-columns: 0.8fr 1.2fr !important;
+  }
+}
+
+/* --- ۳. مخصوص موبایل و تبلت‌های عمودی (زیر 850px) --- */
+@media (max-width: 850px) {
+  /* تنظیم هدر */
+  header.header-3d {
+    width: 95% !important;
+    top: 10px !important;
+  }
+  .navbar {
+    padding: 0.6rem 1rem !important;
+  }
+  .nav-links li:not(:last-child) {
+    display: none !important;
+  }
+
+  /* فاصله‌گذاری بین سکشن‌ها */
+  section {
+    margin-bottom: 4rem !important;
+    padding-top: 1.5rem !important;
+  }
+
+  /* تنظیم متون اصلی */
+  .hero-content h1 {
+    font-size: 2.2rem !important;
+  }
+  .hero-content p {
+    max-width: 100% !important;
+    font-size: 1rem !important;
+  }
+  .hero-panel {
+    flex-direction: column !important;
+    gap: 1.5rem !important;
+  }
+
+  /* یک ستونه کردن تمام کادرها با فاصله عالی */
+  .feature-grid,
+  .process-grid,
+  .testimonial-grid,
+  .action-cards-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+    padding: 0 1rem !important;
+  }
+
+  /* تنظیم فرم سفارش برای گوشی */
+  .order-card {
+    grid-template-columns: 1fr !important;
+    padding: 1.8rem !important;
+    gap: 2.5rem !important;
+  }
+  .input-row {
+    flex-direction: column !important;
+    gap: 1.5rem !important;
+  }
+
+  /* تنظیم کادرهای تست روانشناسی */
+  .psych-hero-card,
+  .question-card {
+    padding: 1.5rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+  .question-card h3 {
+    font-size: 1rem !important;
+    line-height: 1.6 !important;
+  }
+  .options-list {
+    gap: 1rem !important;
+  }
+  .option-card {
+    padding: 1rem !important;
+  }
+
+  /* تنظیم فوتر */
+  .site-footer {
+    grid-template-columns: 1fr !important;
+    text-align: center !important;
+    gap: 2.5rem !important;
+  }
+  .footer-links {
+    align-items: center !important;
+  }
+  .logo {
+    justify-content: center !important;
+  }
+}
+
+/* --- ۴. مخصوص موبایل‌های خیلی کوچک (مثل آیفون‌های قدیمی) --- */
+@media (max-width: 400px) {
+  .hero-content h1 {
+    font-size: 1.8rem !important;
+  }
+  .cta-btn {
+    width: 100% !important;
+    text-align: center !important;
+  }
+  .order-card,
+  .question-card {
+    padding: 1.2rem !important;
+  }
+}
+/* =====================================================================
+   تضمین نهایی: شیشه‌ای کردن کارت‌ها و هماهنگی ۱۰۰٪ موبایل و لپ‌تاپ
+   ===================================================================== */
+.feature-card,
+.process-card,
+.testimonial-card,
+.order-card,
+.psych-hero-card,
+.question-card,
+.closing-cta,
+.action-card-3d,
+.details-card,
+.pricing-card,
+.subject-card,
+.lesson-panel {
+  background: var(--glass-bg) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-top: 1px solid #ffffff !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  box-shadow: var(--glass-shadow) !important;
+  color: #0f172a !important;
+}
+
+.feature-card h3,
+.process-card h3,
+.testimonial-author strong,
+.order-copy h2,
+.action-card-3d h4,
+h2 {
+  color: #1e293b !important;
+}
+
+.feature-card p,
+.process-card p,
+.testimonial-card p,
+.order-copy p,
+.action-card-3d p {
+  color: #475569 !important;
+}
+
+input,
+select,
+textarea {
+  background: rgba(255, 255, 255, 0.85) !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+.option-card {
+  background: rgba(255, 255, 255, 0.55) !important;
+  border: 1px solid rgba(0, 0, 0, 0.05) !important;
+  color: #0f172a !important;
+}
+.option-card:has(input:checked) {
+  background: linear-gradient(135deg, #e0f2fe, #ffffff) !important;
+  border-color: #0ea5e9 !important;
+}
+
+/* هوشمندی ریسپانسیو دیسپلی‌ها */
+@media (max-width: 1150px) {
+  .hero-content h1 {
+    font-size: 2.8rem !important;
+  }
+  .brand-strip {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 1.5rem !important;
+  }
+  .feature-grid,
+  .process-grid,
+  .testimonial-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 1.5rem !important;
+  }
+  .order-card {
+    grid-template-columns: 1fr !important;
+    gap: 2.5rem !important;
+    padding: 2.5rem !important;
+  }
+}
+
+@media (max-width: 850px) {
+  header.header-3d {
+    width: 94% !important;
+    top: 12px !important;
+  }
+  .nav-links li:not(:last-child) {
+    display: none !important;
+  }
+  .navbar {
+    padding: 0.6rem 1rem !important;
+  }
+  .hero-content h1 {
+    font-size: 2.1rem !important;
+  }
+  .brand-strip,
+  .feature-grid,
+  .process-grid,
+  .testimonial-grid,
+  .action-cards-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+  .order-card {
+    grid-template-columns: 1fr !important;
+    padding: 1.8rem !important;
+  }
+  .input-row {
+    flex-direction: column !important;
+    gap: 1.4rem !important;
+  }
+  .site-footer {
+    grid-template-columns: 1fr !important;
+    text-align: center !important;
+  }
+  .footer-links {
+    align-items: center !important;
+  }
+}

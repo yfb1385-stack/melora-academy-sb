@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تست روانشناسی یادگیری | ملورا</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+    <header class="header-3d">
+      <nav class="navbar">
+        <div class="logo" aria-label="لوگوی ملورا">
+          <span class="logo-mark">M</span>
+          <span class="logo-text">ملورا</span>
+        </div>
+        <ul class="nav-links">
+          <li><a href="index.html">صفحه اصلی</a></li>
+          <li><a href="index.html#about">درباره ما</a></li>
+          <li><a href="index.html#process">فرآیند</a></li>
+          <li>
+            <a href="index.html#order-section" class="nav-cta">ثبت سفارش</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main style="padding-top: 140px; min-height: 80vh">
+      <section class="psych-section" id="psych-section">
+        <div class="psych-hero-card">
+          <span class="order-badge">مرحله ۲</span>
+          <h2>تست روانشناسی یادگیری</h2>
+          <p>
+            این بخش به شما کمک می‌کند سبک مطالعه، عادت‌های تمرکز و رویکرد
+            یادگیری شما به‌صورت حرفه‌ای شناسایی شود و در نهایت سفارش شما با
+            کیفیت بالاتری تکمیل گردد.
+          </p>
+          <div class="progress-shell" aria-label="پیشرفت آزمون">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+          <div class="progress-text" id="progressText">
+            0 از 15 پاسخ داده شده
+          </div>
+        </div>
+
+        <form id="psychTestForm" class="psych-form">
+          <div id="questionsContainer"></div>
+          <div id="completionState" class="completion-card" hidden></div>
+          <button type="submit" class="cta-btn detail-submit-btn">
+            ثبت پاسخ‌ها و ادامه
+          </button>
+        </form>
+        <a
+          href="note-order.html"
+          class="note-entry-btn"
+          aria-label="ورود به مشخصات جزوه"
+        >
+          <span class="note-entry-icon">📝</span>
+          <span>مشخصات جزوه</span>
+        </a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <div class="logo" aria-label="لوگوی ملورا">
+          <span class="logo-mark">M</span>
+          <span class="logo-text">ملورا</span>
+        </div>
+        <p>
+          پلتفرم حرفه‌ای سفارش جزوه و مسیر یادگیری شخصی‌سازی‌شده برای کنکوری‌ها.
+        </p>
+      </div>
+      <div class="footer-meta">© 2026 ملورا · همه حقوق محفوظ است</div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="main.js"></script>
+    <script src="psych-test.js"></script>
+  </body>
+</html>

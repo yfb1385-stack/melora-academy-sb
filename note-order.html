@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ثبت سفارش جزوه | KonkurPro</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="note-page">
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <header>
+      <nav class="navbar">
+        <div class="logo" aria-label="لوگوی ملورا">
+          <span class="logo-mark">M</span>
+          <span class="logo-text">ملورا</span>
+        </div>
+        <a href="index.html" class="cart-btn">بازگشت</a>
+      </nav>
+    </header>
+
+    <main class="details-page">
+      <div class="page-shell">
+        <section class="details-card" id="noteOrderCard">
+          <div class="stepper">
+            <span class="step-chip">۱. مشخصات اولیه</span>
+            <span class="step-chip">۲. تست روانشناسی</span>
+            <span class="step-chip active">۳. ثبت سفارش جزوه</span>
+          </div>
+
+          <div class="details-hero">
+            <span class="order-badge">سفارش شخصی‌سازی‌شده</span>
+            <h1>جزوه‌ای که دقیقاً با سبک یادگیری‌ات طراحی شود</h1>
+            <p>
+              در این مرحله می‌توانید درس، فصل، منابع و سبک ساخت جزوه را به‌صورت
+              حرفه‌ای و چندگزینه‌ای انتخاب کنید. اگر اطلاعات اولیه را هنوز وارد
+              نکرده‌اید، باز هم می‌توانید همین حالا سفارش خود را شروع کنید.
+            </p>
+          </div>
+
+          <div class="pricing-card" id="pricingCard" aria-live="polite">
+            <div class="pricing-header">
+              <h3>فاکتور برآورد هزینه</h3>
+              <span>هر سبک انتخابی: ۳۰,۰۰۰ تومان</span>
+              <span>هر منبع: ۲۰,۰۰۰ تومان</span>
+            </div>
+            <div class="pricing-breakdown">
+              <div class="pricing-row">
+                <span>تعداد سبک‌های انتخابی</span>
+                <strong id="styleCountLabel">۰ مورد</strong>
+              </div>
+              <div class="pricing-row">
+                <span>هزینه سبک‌ها</span>
+                <strong id="styleCostLabel">۰ تومان</strong>
+              </div>
+              <div class="pricing-row">
+                <span>تعداد منابع واردشده</span>
+                <strong id="sourceCountLabel">۰ مورد</strong>
+              </div>
+              <div class="pricing-row">
+                <span>هزینه منابع</span>
+                <strong id="sourceCostLabel">۰ تومان</strong>
+              </div>
+              <div class="pricing-row total-row">
+                <span>مبلغ نهایی قابل پرداخت</span>
+                <strong id="totalCostLabel">۰ تومان</strong>
+              </div>
+            </div>
+          </div>
+
+          <form id="noteOrderForm" class="detail-form">
+            <div class="form-grid">
+              <div class="input-group">
+                <label>انتخاب رشته و درس</label>
+                <div class="subject-picker" id="subjectPicker">
+                  <div class="subject-card-grid" id="majorCards">
+                    <button
+                      type="button"
+                      class="subject-card"
+                      data-major="علوم تجربی"
+                    >
+                      <span class="subject-card-title">علوم تجربی</span>
+                      <span class="subject-card-sub"
+                        >تجربه‌ی یادگیری دقیق و تخصصی</span
+                      >
+                    </button>
+                    <button
+                      type="button"
+                      class="subject-card"
+                      data-major="علوم انسانی"
+                    >
+                      <span class="subject-card-title">علوم انسانی</span>
+                      <span class="subject-card-sub"
+                        >پشتیبان برای دروس مفهومی و متن‌محور</span
+                      >
+                    </button>
+                    <button
+                      type="button"
+                      class="subject-card"
+                      data-major="ریاضی‌فیزیک"
+                    >
+                      <span class="subject-card-title">ریاضی‌فیزیک</span>
+                      <span class="subject-card-sub"
+                        >تمرکز روی دقت، فرمول و تحلیل</span
+                      >
+                    </button>
+                  </div>
+
+                  <div class="lesson-panel" id="lessonPanel" aria-live="polite">
+                    <div class="lesson-panel-head">
+                      <span class="lesson-panel-title">درس مورد نظر</span>
+                      <span class="lesson-panel-hint"
+                        >یک گزینه را انتخاب کنید</span
+                      >
+                    </div>
+                    <div class="lesson-chip-list" id="lessonChipList"></div>
+                  </div>
+
+                  <input
+                    type="hidden"
+                    id="noteSubject"
+                    name="noteSubject"
+                    value=""
+                  />
+                </div>
+                <p class="input-hint">
+                  رشته را انتخاب کنید تا دروس مرتبط آن در این بخش برایتان ظاهر
+                  شود.
+                </p>
+              </div>
+
+              <div class="input-group">
+                <label for="noteChapter">نام فصل</label>
+                <input
+                  id="noteChapter"
+                  name="noteChapter"
+                  type="text"
+                  placeholder="مثلاً فصل سوم"
+                />
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="noteSources">نام منابع مورد نظر جهت شخصی‌سازی</label>
+              <input
+                id="noteSources"
+                name="noteSources"
+                type="text"
+                placeholder="مثلاً کتاب درسی، تست‌پلاس، کلاس کنکور"
+              />
+            </div>
+
+            <div class="input-group">
+              <label>سبک ساخت جزوه</label>
+              <p class="input-hint">
+                می‌توانید چند گزینه را هم‌زمان انتخاب کنید.
+              </p>
+              <div class="style-options" id="styleOptions">
+                <label class="style-option"
+                  ><input
+                    type="checkbox"
+                    name="noteStyle"
+                    value="نمودار درختی"
+                  /><span>نمودار درختی</span></label
+                >
+                <label class="style-option"
+                  ><input
+                    type="checkbox"
+                    name="noteStyle"
+                    value="تایم لاین"
+                  /><span>تایم لاین</span></label
+                >
+                <label class="style-option"
+                  ><input
+                    type="checkbox"
+                    name="noteStyle"
+                    value="نقشه ذهنی"
+                  /><span>نقشه ذهنی</span></label
+                >
+                <label class="style-option"
+                  ><input
+                    type="checkbox"
+                    name="noteStyle"
+                    value="جدول بندی"
+                  /><span>جدول بندی</span></label
+                >
+                <label class="style-option"
+                  ><input
+                    type="checkbox"
+                    name="noteStyle"
+                    value="جزئیات کامل و دقیق"
+                  /><span>جزئیات کامل و دقیق</span></label
+                >
+                <label class="style-option"
+                  ><input
+                    type="checkbox"
+                    name="noteStyle"
+                    value="خلاصه ی کنکوری"
+                  /><span>خلاصه ی کنکوری</span></label
+                >
+                <label class="style-option"
+                  ><input
+                    type="checkbox"
+                    name="noteStyle"
+                    value="تست های مهم"
+                  /><span>تست های مهم</span></label
+                >
+                <label class="style-option"
+                  ><input
+                    type="checkbox"
+                    name="noteStyle"
+                    value="نکات کلیدی"
+                  /><span>نکات کلیدی</span></label
+                >
+                <label class="style-option"
+                  ><input
+                    type="checkbox"
+                    name="noteStyle"
+                    value="بهترین روش های حل تست های مبحث"
+                  /><span>بهترین روش های حل تست های مبحث</span></label
+                >
+                <label class="style-option"
+                  ><input
+                    type="checkbox"
+                    name="noteStyle"
+                    value="تحلیل تصاویر"
+                  /><span>تحلیل تصاویر</span></label
+                >
+                <label class="style-option"
+                  ><input
+                    type="checkbox"
+                    name="noteStyle"
+                    value="جمع بندی فرمول"
+                  /><span>جمع بندی فرمول</span></label
+                >
+                <label class="style-option"
+                  ><input
+                    type="checkbox"
+                    name="noteStyle"
+                    value="امتحان نهایی"
+                  /><span>امتحان نهایی</span></label
+                >
+                <label class="style-option"
+                  ><input
+                    type="checkbox"
+                    name="noteStyle"
+                    value="خلاصه شب امتحان"
+                  /><span>خلاصه شب امتحان</span></label
+                >
+                <label class="style-option"
+                  ><input
+                    type="checkbox"
+                    name="noteStyle"
+                    value="طبقه بندی تست"
+                  /><span>طبقه بندی تست</span></label
+                >
+                <label class="style-option"
+                  ><input
+                    type="checkbox"
+                    name="noteStyle"
+                    value="تست و درسنامه (مخصوص جمع بندی کامل فصل)"
+                  /><span>تست و درسنامه (مخصوص جمع بندی کامل فصل)</span></label
+                >
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="noteDetails">توضیحات تکمیلی</label>
+              <textarea
+                id="noteDetails"
+                name="noteDetails"
+                placeholder="درخواست‌های خاص یا جزئیات بیشتر..."
+              ></textarea>
+            </div>
+
+            <p class="input-hint">
+              پس از ثبت سفارش، اطلاعات شما ذخیره می‌شود و برای ادامه‌ی ارتباط با
+              شما پیام ارسال می‌شود.
+            </p>
+            <button type="submit" class="cta-btn detail-submit-btn">
+              ثبت سفارش و ادامه
+            </button>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <script src="note-order.js"></script>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+<svg width="1600" height="1000" viewBox="0 0 1600 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1600" height="1000" fill="url(#bgGradient)"/>
+  <g opacity="0.55">
+    <circle cx="1240" cy="220" r="190" fill="url(#orbPurple)"/>
+    <circle cx="360" cy="760" r="220" fill="url(#orbBlue)"/>
+    <circle cx="1180" cy="760" r="150" fill="url(#orbGreen)"/>
+  </g>
+  <g opacity="0.95">
+    <rect x="220" y="210" width="260" height="320" rx="38" fill="#0F172A" stroke="#E2E8F0" stroke-opacity="0.28" stroke-width="4"/>
+    <rect x="250" y="240" width="200" height="28" rx="14" fill="#E2E8F0" fill-opacity="0.9"/>
+    <rect x="250" y="288" width="180" height="18" rx="9" fill="#C4B5FD"/>
+    <rect x="250" y="320" width="165" height="18" rx="9" fill="#93C5FD"/>
+    <rect x="250" y="352" width="182" height="18" rx="9" fill="#86EFAC"/>
+    <rect x="250" y="392" width="110" height="18" rx="9" fill="#FDE68A"/>
+    <path d="M246 470C246 452.327 260.327 438 278 438H440C457.673 438 472 452.327 472 470V492H246V470Z" fill="#8B5CF6"/>
+  </g>
+  <g opacity="0.85">
+    <path d="M960 240L1048 314L1098 248L1112 330L1245 260L1152 410L1230 470L1088 486L1078 590L1000 518L912 590L922 486L780 470L868 410L774 260L908 330L922 248L960 240Z" fill="url(#starGradient)"/>
+  </g>
+  <g opacity="0.8">
+    <path d="M1038 660C1048 620 1078 602 1118 602C1152 602 1188 618 1208 650C1236 690 1230 742 1188 770C1158 790 1120 792 1088 778C1046 760 1025 716 1038 660Z" fill="#F8FAFC" fill-opacity="0.2"/>
+    <path d="M1042 694H1183" stroke="#F8FAFC" stroke-opacity="0.75" stroke-width="10" stroke-linecap="round"/>
+    <path d="M1102 646V750" stroke="#F8FAFC" stroke-opacity="0.75" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <g opacity="0.72">
+    <path d="M690 250L740 314L804 340L740 366L690 430L640 366L576 340L640 314L690 250Z" fill="#F8FAFC" fill-opacity="0.2"/>
+    <path d="M690 630L730 690L796 706L750 754L760 820L690 788L620 820L630 754L584 706L650 690L690 630Z" fill="#F8FAFC" fill-opacity="0.2"/>
+  </g>
+  <defs>
+    <linearGradient id="bgGradient" x1="120" y1="60" x2="1480" y2="940" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#060816"/>
+      <stop offset="0.5" stop-color="#0F172A"/>
+      <stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+    <radialGradient id="orbPurple" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1240 220) rotate(90) scale(190)">
+      <stop stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbBlue" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(360 760) rotate(90) scale(220)">
+      <stop stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#3B82F6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbGreen" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1180 760) rotate(90) scale(150)">
+      <stop stop-color="#10B981"/>
+      <stop offset="1" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="starGradient" x1="804" y1="248" x2="1230" y2="590" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FAFC"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+</svg>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مشاهده سفارش‌ها | ملورا</title>
+    <style>
+      body {
+        font-family: Tahoma, sans-serif;
+        background: #07111f;
+        color: #f8fafc;
+        margin: 0;
+        padding: 2rem;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .card {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 18px;
+        padding: 1.2rem;
+        margin-bottom: 1rem;
+      }
+      .meta {
+        color: #cbd5e1;
+        font-size: 0.95rem;
+        margin-bottom: 0.4rem;
+      }
+      .empty {
+        color: #fbbf24;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>سفارش‌های ثبت‌شده</h1>
+      <div id="ordersList"></div>
+    </div>
+
+    <script>
+      const ordersList = document.getElementById("ordersList");
+      const raw = localStorage.getItem("studentOrderData");
+      const orders = raw ? [JSON.parse(raw)] : [];
+
+      if (!orders.length || !orders[0].noteOrder) {
+        ordersList.innerHTML =
+          '<div class="card empty">هنوز سفارشی ثبت نشده است.</div>';
+      } else {
+        const order = orders[0];
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <h2>سفارش ${order.payment?.orderId || "نامشخص"}</h2>
+          <div class="meta">نام: ${order.fullName || "نامشخص"}</div>
+          <div class="meta">موبایل: ${order.mobile || "نامشخص"}</div>
+          <div class="meta">ایمیل/آیدی: ${order.contactId || "نامشخص"}</div>
+          <div class="meta">درس: ${order.noteOrder?.noteSubject || "نامشخص"}</div>
+          <div class="meta">فصل: ${order.noteOrder?.noteChapter || "نامشخص"}</div>
+          <div class="meta">منابع: ${order.noteOrder?.noteSources || "نامشخص"}</div>
+          <div class="meta">سبک‌ها: ${order.noteOrder?.noteStyles?.join("، ") || "نامشخص"}</div>
+          <div class="meta">توضیحات: ${order.noteOrder?.noteDetails || "—"}</div>
+          <div class="meta">هزینه: ${order.payment?.amount || 0} تومان</div>
+          <div class="meta">وضعیت: ${order.payment?.status || "نامشخص"}</div>
+        `;
+        ordersList.appendChild(card);
+      }
+    </script>
+  </body>
+</html>
